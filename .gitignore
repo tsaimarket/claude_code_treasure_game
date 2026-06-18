@@ -141,3 +141,7 @@ vite.config.ts.timestamp-*
 build/
 */.DS_Store
 .vercel/
+
+# SQLite database (created at runtime by server/server.js)
+server/game.db
+server/game.db-*

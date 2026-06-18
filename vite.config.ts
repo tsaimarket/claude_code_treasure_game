@@ -4,6 +4,8 @@
   import path from 'path';
 
   export default defineConfig({
+    // Project-page base for GitHub Pages (only when GITHUB_PAGES=1); '/' for local dev.
+    base: process.env.GITHUB_PAGES ? '/claude_code_treasure_game/' : '/',
     plugins: [react()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
@@ -56,5 +58,9 @@
     server: {
       port: 3000,
       open: true,
+      // Forward auth/score API calls to the node:sqlite backend (server/server.js).
+      proxy: {
+        '/api': 'http://localhost:3001',
+      },
     },
   });
